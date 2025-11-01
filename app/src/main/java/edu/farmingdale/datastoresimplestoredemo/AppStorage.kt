@@ -9,8 +9,6 @@ import androidx.datastore.preferences.preferencesDataStore
 import edu.farmingdale.datastoresimplestoredemo.data.AppPreferences
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import java.io.FileOutputStream
-import java.io.PrintWriter
 
 class AppStorage ( private val context: Context) {
     companion object{
@@ -38,5 +36,15 @@ class AppStorage ( private val context: Context) {
         }
     }
 
+    suspend fun saveHighScore(highScore: Int) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.HIGHSCORE] = highScore
+        }
+    }
 
+    suspend fun saveDarkMode(darkMode: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.DARK_MODE] = darkMode
+        }
+    }
 }
